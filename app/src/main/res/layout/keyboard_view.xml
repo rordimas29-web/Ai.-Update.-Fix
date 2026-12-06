@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tampilan keyboard sistem PKAI (dipakai oleh PkaiKeyboardService) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/kbRoot"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:background="@color/kb_bg" android:orientation="vertical"
+    android:paddingStart="3dp" android:paddingEnd="3dp" android:paddingBottom="4dp">
+
+    <!-- Bilah atas -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="44dp"
+        android:gravity="center_vertical" android:orientation="horizontal"
+        android:paddingStart="4dp" android:paddingEnd="4dp">
+
+        <LinearLayout android:id="@+id/btnAiToggle"
+            android:layout_width="wrap_content" android:layout_height="34dp"
+            android:background="@drawable/kb_chip_bg" android:clickable="true" android:focusable="true"
+            android:gravity="center_vertical" android:orientation="horizontal"
+            android:paddingStart="10dp" android:paddingEnd="12dp">
+            <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                android:src="@drawable/ic_spark" android:importantForAccessibility="no"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="6dp" android:textColor="@color/pk_text" android:textSize="13sp"
+                android:fontFamily="sans-serif-medium" android:text="AI"/>
+        </LinearLayout>
+
+        <TextView android:id="@+id/tvAiState"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="10dp" android:textSize="11sp" android:letterSpacing="0.12"
+            android:fontFamily="sans-serif-medium" android:textColor="@color/pk_text_faint" android:text="AI OFF"/>
+
+        <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+
+        <ImageView android:layout_width="20dp" android:layout_height="20dp"
+            android:layout_marginEnd="6dp" android:scaleType="fitCenter"
+            android:src="@drawable/pkai_logo" android:importantForAccessibility="no"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp" android:textColor="@color/pk_text_faint" android:textSize="11sp"
+            android:letterSpacing="0.25" android:fontFamily="sans-serif-condensed" android:textStyle="bold"
+            android:text="PKAI"/>
+
+        <ImageView android:id="@+id/btnSwitchIme"
+            android:layout_width="38dp" android:layout_height="38dp"
+            android:background="@drawable/kb_small_btn_bg" android:padding="9dp"
+            android:layout_marginEnd="6dp"
+            android:src="@drawable/ic_globe" android:tint="@color/pk_text_dim"
+            android:contentDescription="Ganti keyboard"/>
+
+        <ImageView android:id="@+id/btnHide"
+            android:layout_width="38dp" android:layout_height="38dp"
+            android:background="@drawable/kb_small_btn_bg" android:padding="9dp"
+            android:src="@drawable/ic_hide" android:tint="@color/pk_text_dim"
+            android:contentDescription="Sembunyikan keyboard"/>
+    </LinearLayout>
+
+    <!-- Panel AI -->
+    <LinearLayout android:id="@+id/aiPanel"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingStart="5dp" android:paddingEnd="5dp"
+        android:paddingBottom="4dp" android:visibility="gone">
+
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:scrollbars="none">
+            <LinearLayout android:id="@+id/chipRow"
+                android:layout_width="wrap_content" android:layout_height="34dp"
+                android:orientation="horizontal"/>
+        </HorizontalScrollView>
+
+        <!-- Kolom pertanyaan -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:background="@drawable/kb_field_bg"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:id="@+id/tvQuestion"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:minHeight="42dp" android:maxLines="3" android:gravity="center_vertical"
+                android:paddingStart="12dp" android:paddingEnd="8dp" android:paddingTop="6dp" android:paddingBottom="6dp"
+                android:textColor="@color/pk_text" android:textColorHint="@color/pk_text_faint"
+                android:textSize="14sp" android:hint="@string/kb_question_hint"/>
+            <ImageView android:id="@+id/btnClearQuestion"
+                android:layout_width="36dp" android:layout_height="36dp" android:padding="10dp"
+                android:src="@drawable/ic_close" android:tint="@color/pk_text_dim"
+                android:contentDescription="@string/kb_clear"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="40dp"
+            android:layout_marginTop="6dp" android:orientation="horizontal">
+            <TextView android:id="@+id/btnTakeText"
+                android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                android:layout_marginEnd="4dp" android:background="@drawable/kb_small_btn_bg"
+                android:gravity="center" android:textColor="@color/pk_text_dim" android:textSize="13sp"
+                android:text="@string/kb_take_text"/>
+            <LinearLayout android:id="@+id/btnAsk"
+                android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1.6"
+                android:layout_marginStart="4dp" android:background="@drawable/kb_primary_btn_bg"
+                android:clickable="true" android:focusable="true"
+                android:gravity="center" android:orientation="horizontal">
+                <ProgressBar android:id="@+id/askProgress"
+                    android:layout_width="16dp" android:layout_height="16dp" android:layout_marginEnd="8dp"
+                    android:indeterminateTint="@color/pk_text" android:visibility="gone"/>
+                <ImageView android:id="@+id/askIcon" android:layout_width="16dp" android:layout_height="16dp"
+                    android:layout_marginEnd="8dp" android:src="@drawable/ic_send" android:tint="@color/pk_text"
+                    android:importantForAccessibility="no"/>
+                <TextView android:id="@+id/askLabel"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="@color/pk_text" android:textSize="14sp" android:fontFamily="sans-serif-medium"
+                    android:text="@string/kb_ask"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Area hasil jawaban -->
+        <ScrollView android:id="@+id/answerScroll"
+            android:layout_width="match_parent" android:layout_height="96dp"
+            android:layout_marginTop="6dp" android:background="@drawable/kb_answer_bg"
+            android:fadeScrollbars="false" android:scrollbarSize="2dp">
+            <TextView android:id="@+id/tvAnswer"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:padding="12dp" android:textColor="@color/pk_text_dim" android:textSize="13sp"
+                android:lineSpacingMultiplier="1.2" android:text="@string/kb_answer_placeholder"/>
+        </ScrollView>
+
+        <TextView android:id="@+id/btnInsert"
+            android:layout_width="match_parent" android:layout_height="40dp"
+            android:layout_marginTop="6dp" android:background="@drawable/kb_small_btn_bg"
+            android:gravity="center" android:textColor="@color/pk_orange_neon" android:textSize="14sp"
+            android:fontFamily="sans-serif-medium" android:text="@string/kb_insert"/>
+    </LinearLayout>
+
+    <!-- Baris tombol huruf/angka (dibuat lewat kode) -->
+    <LinearLayout android:id="@+id/keysContainer"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical"/>
+</LinearLayout>

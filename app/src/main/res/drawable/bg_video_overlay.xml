@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Overlay di atas video: gelap di atas & bawah, lebih terang di tengah -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><color android:color="#59000000"/></item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:angle="270" android:type="linear"
+                android:startColor="#B3000000" android:centerColor="#00000000" android:endColor="#E607070A"
+                android:centerY="0.35"/>
+        </shape>
+    </item>
+</layer-list>

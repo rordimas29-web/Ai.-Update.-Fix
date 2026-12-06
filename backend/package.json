@@ -1,0 +1,9 @@
+{
+  "name": "pkai-cloudflare-backend",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node test.js" },
+  "engines": { "node": ">=22" }
+}

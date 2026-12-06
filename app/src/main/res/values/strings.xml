@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PKAI</string>
+    <string name="app_full_name">PROJEK KYBORD AI</string>
+    <string name="ime_name">PKAI Keyboard</string>
+    <string name="subtype_label">Indonesia (PKAI)</string>
+    <string name="version_label">Versi 1.0</string>
+
+    <!-- PIN -->
+    <string name="pin_title">Masukkan PIN</string>
+    <string name="pin_subtitle">Masukkan 4 digit PIN untuk membuka PKAI</string>
+    <string name="pin_wrong">PIN salah. Coba lagi.</string>
+    <string name="pin_short">PIN harus 4 digit.</string>
+    <string name="pin_confirm">OK</string>
+
+    <!-- Dashboard -->
+    <string name="dash_greeting">Panel Kendali</string>
+    <string name="feature_activate">AKTIF AI</string>
+    <string name="feature_activate_desc">Nyalakan layanan AI dan fitur tanya-jawab di keyboard</string>
+    <string name="feature_status">STATUS AI</string>
+    <string name="feature_status_desc">Cek backend, model, API, dan keyboard</string>
+    <string name="feature_stop">HENTIKAN AI</string>
+    <string name="feature_stop_desc">Matikan AI, keyboard dasar tetap bisa dipakai</string>
+    <string name="menu_settings">Pengaturan</string>
+    <string name="menu_about">Tentang PKAI</string>
+    <string name="menu_help">Bantuan</string>
+    <string name="keyboard_setup">Aktifkan Keyboard PKAI</string>
+    <string name="keyboard_pick">Pilih Keyboard</string>
+
+    <!-- Status -->
+    <string name="status_title">Status AI</string>
+    <string name="status_ai">Layanan AI</string>
+    <string name="status_backend">Koneksi backend</string>
+    <string name="status_model">Model AI</string>
+    <string name="status_keyboard">Keyboard Android</string>
+    <string name="status_api">Status API Cloudflare</string>
+    <string name="status_refresh">Periksa Ulang</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_url">URL Backend</string>
+    <string name="settings_url_hint">https://pkai-backend.onrender.com</string>
+    <string name="settings_token">Token Aplikasi (opsional)</string>
+    <string name="settings_token_hint">Isi jika PKAI_TOKEN diatur di server</string>
+    <string name="settings_save">Simpan</string>
+    <string name="settings_test">Tes Koneksi</string>
+    <string name="settings_vibrate">Getar saat mengetik</string>
+    <string name="settings_saved">Pengaturan disimpan</string>
+
+    <!-- Keyboard -->
+    <string name="kb_question_hint">Ketik pertanyaan di sini…</string>
+    <string name="kb_ask">Tanya AI</string>
+    <string name="kb_insert">Masukkan Jawaban</string>
+    <string name="kb_take_text">Ambil Teks</string>
+    <string name="kb_clear">Bersihkan</string>
+    <string name="kb_answer_placeholder">Jawaban AI akan muncul di sini.</string>
+    <string name="kb_ai_off">AI sedang nonaktif. Buka aplikasi PKAI lalu tekan AKTIF AI.</string>
+    <string name="kb_no_url">URL backend belum diisi. Buka PKAI → Pengaturan.</string>
+    <string name="kb_thinking">AI sedang berpikir…</string>
+    <string name="kb_empty_question">Tulis pertanyaan dulu.</string>
+</resources>

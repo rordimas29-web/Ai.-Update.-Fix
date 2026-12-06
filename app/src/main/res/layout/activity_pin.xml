@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/bg_screen" android:fillViewport="true">
+
+    <LinearLayout android:id="@+id/pinRoot"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_horizontal" android:orientation="vertical"
+        android:paddingStart="24dp" android:paddingEnd="24dp"
+        android:paddingTop="48dp" android:paddingBottom="32dp">
+
+        <ImageView android:id="@+id/pinLogo"
+            android:layout_width="88dp" android:layout_height="88dp"
+            android:contentDescription="@string/app_name" android:src="@drawable/pkai_logo"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" style="@style/PkTitle" android:textSize="30sp"
+            android:letterSpacing="0.3" android:text="@string/app_name"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="2dp" style="@style/PkLabel" android:text="@string/app_full_name"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="36dp" android:textColor="@color/pk_text" android:textSize="17sp"
+            android:fontFamily="sans-serif-medium" android:text="@string/pin_title"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" style="@style/PkBody" android:textSize="13sp"
+            android:gravity="center" android:text="@string/pin_subtitle"/>
+
+        <LinearLayout android:id="@+id/pinDots"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" android:orientation="horizontal">
+            <View android:id="@+id/dot1" style="@style/PinDot"/>
+            <View android:id="@+id/dot2" style="@style/PinDot"/>
+            <View android:id="@+id/dot3" style="@style/PinDot"/>
+            <View android:id="@+id/dot4" style="@style/PinDot"/>
+        </LinearLayout>
+
+        <TextView android:id="@+id/pinError"
+            android:layout_width="wrap_content" android:layout_height="20dp"
+            android:layout_marginTop="12dp" android:textColor="@color/pk_bad" android:textSize="13sp"
+            android:fontFamily="sans-serif-medium" android:text="@string/pin_wrong" android:visibility="invisible"/>
+
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="horizontal">
+            <TextView android:id="@+id/key1" style="@style/PinKey" android:text="1"/>
+            <TextView android:id="@+id/key2" style="@style/PinKey" android:text="2"/>
+            <TextView android:id="@+id/key3" style="@style/PinKey" android:text="3"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="horizontal">
+            <TextView android:id="@+id/key4" style="@style/PinKey" android:text="4"/>
+            <TextView android:id="@+id/key5" style="@style/PinKey" android:text="5"/>
+            <TextView android:id="@+id/key6" style="@style/PinKey" android:text="6"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="horizontal">
+            <TextView android:id="@+id/key7" style="@style/PinKey" android:text="7"/>
+            <TextView android:id="@+id/key8" style="@style/PinKey" android:text="8"/>
+            <TextView android:id="@+id/key9" style="@style/PinKey" android:text="9"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:orientation="horizontal">
+            <ImageView android:id="@+id/keyDel" style="@style/PinKey"
+                android:padding="24dp" android:src="@drawable/ic_backspace"
+                android:tint="@color/pk_text" android:contentDescription="Hapus"/>
+            <TextView android:id="@+id/key0" style="@style/PinKey" android:text="0"/>
+            <ImageView android:id="@+id/keyOk" style="@style/PinKey"
+                android:background="@drawable/bg_pin_key_ok"
+                android:padding="24dp" android:src="@drawable/ic_check"
+                android:tint="@color/pk_text" android:contentDescription="@string/pin_confirm"/>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

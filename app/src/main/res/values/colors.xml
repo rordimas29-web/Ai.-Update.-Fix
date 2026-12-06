@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palet PKAI: hitam, merah gelap, oranye neon -->
+    <color name="pk_black">#FF07070A</color>
+    <color name="pk_surface">#FF101014</color>
+    <color name="pk_panel">#CC17171D</color>
+    <color name="pk_panel_solid">#FF17171D</color>
+    <color name="pk_panel_stroke">#33FF6A1A</color>
+    <color name="pk_line">#1FFFFFFF</color>
+    <color name="pk_red_dark">#FF8B0F14</color>
+    <color name="pk_red">#FFC2181F</color>
+    <color name="pk_orange">#FFFF6A1A</color>
+    <color name="pk_orange_neon">#FFFF8A2B</color>
+    <color name="pk_text">#FFF4EEE8</color>
+    <color name="pk_text_dim">#FF9A938D</color>
+    <color name="pk_text_faint">#FF5C5752</color>
+    <color name="pk_ok">#FF3DDC84</color>
+    <color name="pk_bad">#FFFF4D4F</color>
+    <color name="pk_warn">#FFFFB020</color>
+
+    <!-- Keyboard -->
+    <color name="kb_bg">#FF0B0B0E</color>
+    <color name="kb_key">#FF1D1D23</color>
+    <color name="kb_key_pressed">#FF3A1A12</color>
+    <color name="kb_key_func">#FF141418</color>
+</resources>

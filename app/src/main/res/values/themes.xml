@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PKAI" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/pk_orange</item>
+        <item name="android:colorPrimaryDark">@color/pk_black</item>
+        <item name="android:colorAccent">@color/pk_orange_neon</item>
+        <item name="android:windowBackground">@color/pk_black</item>
+        <item name="android:statusBarColor">@color/pk_black</item>
+        <item name="android:navigationBarColor">@color/pk_black</item>
+        <item name="android:textColorPrimary">@color/pk_text</item>
+        <item name="android:textColorSecondary">@color/pk_text_dim</item>
+        <item name="android:textColorHint">@color/pk_text_faint</item>
+        <item name="android:windowAnimationStyle">@style/PkaiWindowAnim</item>
+    </style>
+
+    <style name="PkaiWindowAnim" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/slide_in_right</item>
+        <item name="android:activityOpenExitAnimation">@anim/fade_out_scale</item>
+        <item name="android:activityCloseEnterAnimation">@anim/fade_in_scale</item>
+        <item name="android:activityCloseExitAnimation">@anim/slide_out_right</item>
+    </style>
+
+    <!-- Teks -->
+    <style name="PkTitle">
+        <item name="android:textColor">@color/pk_text</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <style name="PkLabel">
+        <item name="android:textColor">@color/pk_orange_neon</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.18</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="PkBody">
+        <item name="android:textColor">@color/pk_text_dim</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingMultiplier">1.25</item>
+    </style>
+
+    <!-- Tombol -->
+    <style name="PkButton">
+        <item name="android:layout_height">52dp</item>
+        <item name="android:background">@drawable/bg_btn_primary</item>
+        <item name="android:textColor">@color/pk_text</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:foreground">?android:attr/selectableItemBackground</item>
+    </style>
+
+    <style name="PkButton.Ghost">
+        <item name="android:background">@drawable/bg_btn_ghost</item>
+        <item name="android:textColor">@color/pk_orange_neon</item>
+    </style>
+
+    <style name="PkInput">
+        <item name="android:layout_height">52dp</item>
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:textColor">@color/pk_text</item>
+        <item name="android:textColorHint">@color/pk_text_faint</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:singleLine">true</item>
+    </style>
+
+    <!-- PIN -->
+    <style name="PinKey">
+        <item name="android:layout_width">72dp</item>
+        <item name="android:layout_height">72dp</item>
+        <item name="android:layout_marginStart">12dp</item>
+        <item name="android:layout_marginEnd">12dp</item>
+        <item name="android:background">@drawable/bg_pin_key</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/pk_text</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:fontFamily">sans-serif-light</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+
+    <style name="PinDot">
+        <item name="android:layout_width">14dp</item>
+        <item name="android:layout_height">14dp</item>
+        <item name="android:layout_marginStart">10dp</item>
+        <item name="android:layout_marginEnd">10dp</item>
+        <item name="android:background">@drawable/pin_dot_empty</item>
+    </style>
+</resources>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/bg_screen" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+
+        <include layout="@layout/view_header"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" style="@style/PkLabel" android:text="Diagnosa sistem"/>
+
+        <LinearLayout android:id="@+id/statusPanel"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:background="@drawable/bg_panel" android:orientation="vertical"
+            android:paddingTop="4dp" android:paddingBottom="4dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="60dp" android:gravity="center_vertical" android:orientation="horizontal"
+                android:paddingStart="18dp" android:paddingEnd="18dp" android:paddingTop="10dp" android:paddingBottom="10dp">
+                <View android:id="@+id/stAiDot" android:layout_width="10dp" android:layout_height="10dp"
+                    android:background="@drawable/dot_status"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="14dp" android:textColor="@color/pk_text_dim" android:textSize="14sp"
+                    android:text="@string/status_ai"/>
+                <TextView android:id="@+id/stAiValue"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:maxWidth="190dp" android:gravity="end"
+                    android:textColor="@color/pk_text" android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium" android:text="—"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="42dp" android:background="@color/pk_line"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="60dp" android:gravity="center_vertical" android:orientation="horizontal"
+                android:paddingStart="18dp" android:paddingEnd="18dp" android:paddingTop="10dp" android:paddingBottom="10dp">
+                <View android:id="@+id/stBackendDot" android:layout_width="10dp" android:layout_height="10dp"
+                    android:background="@drawable/dot_status"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="14dp" android:textColor="@color/pk_text_dim" android:textSize="14sp"
+                    android:text="@string/status_backend"/>
+                <TextView android:id="@+id/stBackendValue"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:maxWidth="190dp" android:gravity="end"
+                    android:textColor="@color/pk_text" android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium" android:text="—"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="42dp" android:background="@color/pk_line"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="60dp" android:gravity="center_vertical" android:orientation="horizontal"
+                android:paddingStart="18dp" android:paddingEnd="18dp" android:paddingTop="10dp" android:paddingBottom="10dp">
+                <View android:id="@+id/stModelDot" android:layout_width="10dp" android:layout_height="10dp"
+                    android:background="@drawable/dot_status"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="14dp" android:textColor="@color/pk_text_dim" android:textSize="14sp"
+                    android:text="@string/status_model"/>
+                <TextView android:id="@+id/stModelValue"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:maxWidth="190dp" android:gravity="end"
+                    android:textColor="@color/pk_text" android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium" android:text="—"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="42dp" android:background="@color/pk_line"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="60dp" android:gravity="center_vertical" android:orientation="horizontal"
+                android:paddingStart="18dp" android:paddingEnd="18dp" android:paddingTop="10dp" android:paddingBottom="10dp">
+                <View android:id="@+id/stKeyboardDot" android:layout_width="10dp" android:layout_height="10dp"
+                    android:background="@drawable/dot_status"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="14dp" android:textColor="@color/pk_text_dim" android:textSize="14sp"
+                    android:text="@string/status_keyboard"/>
+                <TextView android:id="@+id/stKeyboardValue"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:maxWidth="190dp" android:gravity="end"
+                    android:textColor="@color/pk_text" android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium" android:text="—"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="42dp" android:background="@color/pk_line"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="60dp" android:gravity="center_vertical" android:orientation="horizontal"
+                android:paddingStart="18dp" android:paddingEnd="18dp" android:paddingTop="10dp" android:paddingBottom="10dp">
+                <View android:id="@+id/stApiDot" android:layout_width="10dp" android:layout_height="10dp"
+                    android:background="@drawable/dot_status"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="14dp" android:textColor="@color/pk_text_dim" android:textSize="14sp"
+                    android:text="@string/status_api"/>
+                <TextView android:id="@+id/stApiValue"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:maxWidth="190dp" android:gravity="end"
+                    android:textColor="@color/pk_text" android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium" android:text="—"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView android:id="@+id/stDetail"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:background="@drawable/bg_panel" android:padding="16dp"
+            android:textIsSelectable="true" style="@style/PkBody" android:textSize="12sp"
+            android:fontFamily="monospace" android:text="—"/>
+
+        <ProgressBar android:id="@+id/stProgress"
+            android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp" android:indeterminateTint="@color/pk_orange" android:visibility="gone"/>
+
+        <Button android:id="@+id/btnRefresh" style="@style/PkButton"
+            android:layout_width="match_parent" android:layout_marginTop="16dp"
+            android:text="@string/status_refresh"/>
+    </LinearLayout>
+</ScrollView>

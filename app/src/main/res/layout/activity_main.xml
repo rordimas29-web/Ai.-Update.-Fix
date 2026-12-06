@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menu utama: video background (lapisan 1) + overlay gelap (lapisan 2) + konten (lapisan 3) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainRoot"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/pk_black">
+
+    <!-- Lapisan 1: video MP4 fullscreen (center-crop, tidak gepeng) -->
+    <TextureView android:id="@+id/videoBg"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:importantForAccessibility="no"/>
+
+    <!-- Lapisan 2: overlay gelap transparan agar teks terbaca -->
+    <View android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="@drawable/bg_video_overlay"/>
+
+    <!-- Lapisan 3: seluruh fitur -->
+    <ScrollView android:id="@+id/mainScroll"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:clipToPadding="false" android:fillViewport="true">
+
+    <LinearLayout android:id="@+id/mainContent"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="20dp" android:paddingEnd="20dp"
+        android:paddingTop="24dp" android:paddingBottom="28dp">
+
+        <!-- Bagian atas: status AI -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="end" android:orientation="horizontal">
+            <LinearLayout android:id="@+id/statusPill"
+                android:layout_width="wrap_content" android:layout_height="32dp"
+                android:background="@drawable/bg_pill_dark" android:gravity="center_vertical"
+                android:orientation="horizontal" android:paddingStart="12dp" android:paddingEnd="14dp">
+                <View android:id="@+id/statusDot" android:layout_width="8dp" android:layout_height="8dp"
+                    android:background="@drawable/dot_status"/>
+                <TextView android:id="@+id/statusText"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp" android:textColor="@color/pk_text"
+                    android:textSize="12sp" android:fontFamily="sans-serif-medium" android:text="AI Nonaktif"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Bagian atas: logo PKAI dan nama aplikasi -->
+        <LinearLayout android:id="@+id/brandBlock"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:gravity="center_horizontal" android:orientation="vertical">
+            <ImageView android:id="@+id/brandLogo"
+                android:layout_width="96dp" android:layout_height="96dp"
+                android:elevation="8dp" android:scaleType="fitCenter"
+                android:src="@drawable/pkai_logo" android:contentDescription="@string/app_name"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" style="@style/PkTitle" android:textSize="32sp"
+                android:letterSpacing="0.3" android:text="@string/app_name"
+                android:shadowColor="#E6000000" android:shadowDy="2" android:shadowRadius="8"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="2dp" style="@style/PkLabel" android:text="@string/app_full_name"
+                android:shadowColor="#E6000000" android:shadowDy="1" android:shadowRadius="6"/>
+        </LinearLayout>
+
+        <!-- Ruang agar video terlihat; menyusut otomatis di layar pendek -->
+        <View android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:minHeight="96dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="28dp" style="@style/PkLabel" android:text="@string/dash_greeting"/>
+
+        <!-- A. AKTIF AI -->
+        <LinearLayout android:id="@+id/cardActivate"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:background="@drawable/bg_card_hero"
+            android:clickable="true" android:focusable="true"
+            android:orientation="vertical" android:padding="20dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:layout_width="44dp" android:layout_height="44dp"
+                    android:background="@drawable/bg_icon_chip_light" android:padding="10dp"
+                    android:src="@drawable/ic_power" android:tint="@color/pk_text"
+                    android:importantForAccessibility="no"/>
+                <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+                <TextView android:id="@+id/activateBadge"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:background="@drawable/bg_pill" android:paddingStart="10dp" android:paddingEnd="10dp"
+                    android:paddingTop="4dp" android:paddingBottom="4dp"
+                    android:textColor="@color/pk_text" android:textSize="11sp" android:text="OFF"/>
+            </LinearLayout>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="18dp" style="@style/PkTitle" android:textSize="26sp"
+                android:text="@string/feature_activate"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:textColor="#CCFFFFFF" android:textSize="13sp"
+                android:text="@string/feature_activate_desc"/>
+        </LinearLayout>
+
+        <!-- B & C -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:baselineAligned="false" android:orientation="horizontal">
+            <LinearLayout android:id="@+id/cardStatus"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginEnd="6dp" android:background="@drawable/bg_card"
+                android:clickable="true" android:focusable="true"
+                android:minHeight="150dp" android:orientation="vertical" android:padding="18dp">
+                <ImageView android:layout_width="40dp" android:layout_height="40dp"
+                    android:background="@drawable/bg_icon_chip" android:padding="9dp"
+                    android:src="@drawable/ic_pulse" android:tint="@color/pk_orange_neon"
+                    android:importantForAccessibility="no"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:textColor="@color/pk_text" android:textSize="16sp"
+                    android:fontFamily="sans-serif-condensed" android:textStyle="bold"
+                    android:text="@string/feature_status"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" android:textColor="@color/pk_text_dim" android:textSize="12sp"
+                    android:text="@string/feature_status_desc"/>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/cardStop"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginStart="6dp" android:background="@drawable/bg_card"
+                android:clickable="true" android:focusable="true"
+                android:minHeight="150dp" android:orientation="vertical" android:padding="18dp">
+                <ImageView android:layout_width="40dp" android:layout_height="40dp"
+                    android:background="@drawable/bg_icon_chip" android:padding="9dp"
+                    android:src="@drawable/ic_stop" android:tint="@color/pk_red"
+                    android:importantForAccessibility="no"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:textColor="@color/pk_text" android:textSize="16sp"
+                    android:fontFamily="sans-serif-condensed" android:textStyle="bold"
+                    android:text="@string/feature_stop"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" android:textColor="@color/pk_text_dim" android:textSize="12sp"
+                    android:text="@string/feature_stop_desc"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Keyboard -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:background="@drawable/bg_panel"
+            android:orientation="vertical" android:padding="18dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                    android:src="@drawable/ic_keyboard" android:tint="@color/pk_orange_neon"
+                    android:importantForAccessibility="no"/>
+                <TextView android:id="@+id/kbStatusText"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="10dp" android:textColor="@color/pk_text" android:textSize="14sp"
+                    android:text="Memeriksa keyboard…"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" android:orientation="horizontal">
+                <Button android:id="@+id/btnEnableKeyboard" style="@style/PkButton.Ghost"
+                    android:layout_width="0dp" android:layout_weight="1" android:layout_height="46dp"
+                    android:layout_marginEnd="6dp" android:textSize="13sp" android:text="@string/keyboard_setup"/>
+                <Button android:id="@+id/btnPickKeyboard" style="@style/PkButton.Ghost"
+                    android:layout_width="0dp" android:layout_weight="1" android:layout_height="46dp"
+                    android:layout_marginStart="6dp" android:textSize="13sp" android:text="@string/keyboard_pick"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Menu -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" style="@style/PkLabel" android:text="Menu"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:background="@drawable/bg_panel" android:orientation="vertical">
+            <LinearLayout android:id="@+id/menuSettings"
+                android:layout_width="match_parent" android:layout_height="64dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:clickable="true" android:focusable="true"
+                android:gravity="center_vertical" android:orientation="horizontal"
+                android:paddingStart="16dp" android:paddingEnd="16dp">
+                <ImageView android:layout_width="36dp" android:layout_height="36dp"
+                    android:background="@drawable/bg_icon_chip" android:padding="8dp"
+                    android:src="@drawable/ic_settings" android:tint="@color/pk_orange_neon"
+                    android:importantForAccessibility="no"/>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:textColor="@color/pk_text" android:textSize="15sp" android:text="@string/menu_settings"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:textColor="@color/pk_text_faint" android:textSize="12sp" android:text="URL backend, token, getar"/>
+                </LinearLayout>
+                <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                    android:src="@drawable/ic_chevron" android:tint="@color/pk_text_faint"
+                    android:importantForAccessibility="no"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="66dp" android:background="@color/pk_line"/>
+            <LinearLayout android:id="@+id/menuAbout"
+                android:layout_width="match_parent" android:layout_height="64dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:clickable="true" android:focusable="true"
+                android:gravity="center_vertical" android:orientation="horizontal"
+                android:paddingStart="16dp" android:paddingEnd="16dp">
+                <ImageView android:layout_width="36dp" android:layout_height="36dp"
+                    android:background="@drawable/bg_icon_chip" android:padding="8dp"
+                    android:src="@drawable/ic_info" android:tint="@color/pk_orange_neon"
+                    android:importantForAccessibility="no"/>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:textColor="@color/pk_text" android:textSize="15sp" android:text="@string/menu_about"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:textColor="@color/pk_text_faint" android:textSize="12sp" android:text="Versi, teknologi, privasi"/>
+                </LinearLayout>
+                <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                    android:src="@drawable/ic_chevron" android:tint="@color/pk_text_faint"
+                    android:importantForAccessibility="no"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="66dp" android:background="@color/pk_line"/>
+            <LinearLayout android:id="@+id/menuHelp"
+                android:layout_width="match_parent" android:layout_height="64dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:clickable="true" android:focusable="true"
+                android:gravity="center_vertical" android:orientation="horizontal"
+                android:paddingStart="16dp" android:paddingEnd="16dp">
+                <ImageView android:layout_width="36dp" android:layout_height="36dp"
+                    android:background="@drawable/bg_icon_chip" android:padding="8dp"
+                    android:src="@drawable/ic_help" android:tint="@color/pk_orange_neon"
+                    android:importantForAccessibility="no"/>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:textColor="@color/pk_text" android:textSize="15sp" android:text="@string/menu_help"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:textColor="@color/pk_text_faint" android:textSize="12sp" android:text="Cara pakai keyboard &amp; AI"/>
+                </LinearLayout>
+                <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                    android:src="@drawable/ic_chevron" android:tint="@color/pk_text_faint"
+                    android:importantForAccessibility="no"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" android:gravity="center"
+            android:textColor="@color/pk_text_faint" android:textSize="11sp"
+            android:text="PKAI · PROJEK KYBORD AI · v1.0"/>
+    </LinearLayout>
+</ScrollView>
+</FrameLayout>
