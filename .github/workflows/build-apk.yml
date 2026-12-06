@@ -1,0 +1,160 @@
+name: Build APK PKAI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  JAVA_VERSION: '17'            # AGP 8.7.x + Gradle 8.11.1 membutuhkan JDK 17
+  ANDROID_PLATFORM: '35'        # sama dengan compileSdk/targetSdk di app/build.gradle.kts
+  ANDROID_BUILD_TOOLS: '35.0.0'
+
+jobs:
+  build:
+    name: Build APK Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      # Jika ZIP project diunggah apa adanya (mis. PKAI-ANDROID.zip atau
+      # PKAI-ANDROID-FIXED.zip), langkah ini mengekstraknya otomatis,
+      # lalu menyimpan hasilnya ke repository.
+      - name: Ekstrak ZIP project (jika ada)
+        run: |
+          shopt -s nullglob nocaseglob
+          ZIPS=( ./PKAI*.zip )
+          shopt -u nocaseglob
+          if [ ${#ZIPS[@]} -gt 0 ]; then
+            ZIP="${ZIPS[0]}"
+            echo "ZIP ditemukan: $ZIP, mengekstrak..."
+            rm -rf _pkai_tmp
+            mkdir _pkai_tmp
+            unzip -q -o "$ZIP" -d _pkai_tmp
+            # Cari folder yang berisi gradlew (root project di dalam ZIP)
+            GRADLEW_PATH="$(find _pkai_tmp -maxdepth 3 -name gradlew -type f | head -n 1)"
+            if [ -z "$GRADLEW_PATH" ]; then
+              echo "::error::gradlew tidak ditemukan di dalam $ZIP"
+              exit 1
+            fi
+            SRC="$(dirname "$GRADLEW_PATH")"
+            # Folder .github tidak disalin: workflow sudah ada di repository,
+            # dan token GitHub Actions tidak boleh mengubah file workflow.
+            rm -rf "$SRC/.github"
+            shopt -s dotglob
+            cp -r "$SRC"/* .
+            rm -rf _pkai_tmp "${ZIPS[@]}"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Ekstrak ZIP project otomatis" || true
+            git push || echo "Push gagal (izin). Build tetap dilanjutkan dari hasil ekstrak."
+          fi
+          if [ ! -f gradlew ]; then
+            echo "::error::File gradlew tidak ditemukan. Upload isi project atau ZIP project ke root repository."
+            exit 1
+          fi
+          chmod +x gradlew
+
+      - name: Siapkan Java ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      # Runner ubuntu-latest sudah memiliki Android SDK + cmdline-tools bawaan.
+      # Kita memakainya langsung (tanpa android-actions/setup-android) supaya
+      # tidak terjadi konflik "Wrong version in preinstalled sdkmanager".
+      - name: Deteksi Android SDK bawaan runner
+        id: sdk
+        run: |
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER=""
+          for c in "$SDK/cmdline-tools/latest/bin/sdkmanager" \
+                   $(ls -d "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null); do
+            if [ -x "$c" ]; then SDKMANAGER="$c"; break; fi
+          done
+          if [ -n "$SDKMANAGER" ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+            echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+            echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
+            echo "Memakai SDK bawaan: $SDK ($SDKMANAGER)"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "SDK bawaan tidak ditemukan, memakai setup-android sebagai cadangan."
+          fi
+
+      # Cadangan: hanya berjalan jika runner tidak punya SDK bawaan.
+      - name: Siapkan Android SDK (cadangan)
+        if: steps.sdk.outputs.found != 'true'
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ''
+
+      - name: Pasang platform dan build-tools Android
+        run: |
+          if [ -z "$SDKMANAGER" ]; then
+            SDKMANAGER="$(command -v sdkmanager)"
+          fi
+          echo "Memakai sdkmanager: $SDKMANAGER"
+          # 'yes' menutup pipe lebih awal; abaikan status SIGPIPE.
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          set -o pipefail
+          "$SDKMANAGER" \
+            "platforms;android-${ANDROID_PLATFORM}" \
+            "build-tools;${ANDROID_BUILD_TOOLS}" \
+            "platform-tools"
+
+      - name: Siapkan Gradle (cache)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build APK debug
+        run: ./gradlew --no-daemon --stacktrace assembleDebug
+
+      - name: Ganti nama APK
+        run: |
+          mkdir -p output
+          cp app/build/outputs/apk/debug/app-debug.apk output/PKAI-v1.0.apk
+          ls -la output
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PKAI-APK
+          path: output/PKAI-v1.0.apk
+          if-no-files-found: error
+
+      - name: Upload laporan build (jika gagal)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PKAI-build-reports
+          path: |
+            app/build/reports
+            app/build/outputs/logs
+          if-no-files-found: ignore
+
+  backend:
+    name: Uji Backend Node.js
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        if: hashFiles('backend/package.json') != ''
+        with:
+          node-version: '22'
+      - name: Install & uji
+        if: hashFiles('backend/package.json') != ''
+        working-directory: backend
+        run: |
+          npm ci || npm install
+          npm test
